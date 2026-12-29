@@ -1,0 +1,45 @@
+name: Update package-lock.json
+
+on:
+  push:
+    paths:
+      - 'code4z/example-com-extension/package.json'
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-lockfile:
+    runs-on: ubuntu-latest
+
+    if: github.actor != 'github-actions[bot]'
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Update package-lock.json
+        working-directory: code4z/example-com-extension
+        run: npm install --package-lock-only
+
+      - name: Commit and push if changed
+        run: |
+          if [[ -n $(git status --porcelain code4z/example-com-extension/package-lock.json) ]]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add code4z/example-com-extension/package-lock.json
+            git commit -m "chore: update package-lock.json [skip ci]"
+            git push
+          else
+            echo "package-lock.json is already up to date."
+          fi
