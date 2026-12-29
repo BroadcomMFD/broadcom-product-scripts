@@ -1,11 +1,6 @@
 name: Update package-lock.json
 
 on:
-  push:
-    paths:
-      - 'code4z/example-com-extension/package.json'
-    branches:
-      - main
   workflow_dispatch:
 
 permissions:
