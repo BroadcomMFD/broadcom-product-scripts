@@ -10,7 +10,7 @@
 		"url": "https://github.com/BroadcomMFD/broadcom-product-scripts"
 	},
 	"engines": {
-		"vscode": "^1.98.0"
+		"vscode": "^1.120.0"
 	},
 	"activationEvents": [],
 	"main": "./extension.js",
